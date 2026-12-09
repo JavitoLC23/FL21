@@ -183,5 +183,39 @@ body{background-color:#060a13!important;background-image:
 /* V51: accesibilidad, navegación y uso táctil. No modifica tipografías ni scripts. */
 </style>
 
+
+<!-- ONE PLAYER · mejora conservadora de rendimiento, accesibilidad y experiencia móvil -->
+<style id="one-player-mobile-performance-v1">
+  :root { color-scheme: dark; }
+  *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+  html { max-width: 100%; overflow-x: clip; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+  body { max-width: 100%; overflow-x: clip; }
+  img, video, iframe, svg, canvas { max-width: 100%; }
+  img { height: auto; }
+  a, button, input, select, textarea { touch-action: manipulation; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--cyan, #42e8ff); outline-offset: 3px;
+  }
+  @media (max-width: 680px) {
+    html { scroll-padding-top: 78px; }
+    body { min-width: 0 !important; }
+    main, section, .wrap, .container, .section-inner, .card, article { min-width: 0; }
+    p, h1, h2, h3, a, button, label { overflow-wrap: anywhere; }
+    input, select, textarea { max-width: 100%; font-size: 16px !important; }
+    button, .button, .filter, .category-ask, .all-ask { min-height: 44px; }
+    .wa-float { right: max(14px, env(safe-area-inset-right, 0px)) !important; bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important; }
+  }
+  @media (max-width: 360px) {
+    .wrap { width: calc(100% - 24px) !important; }
+  }
+  @media (hover: none) and (pointer: coarse) {
+    a:hover, button:hover, .card:hover, .work-card:hover { transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+
 </body>
 </html>
