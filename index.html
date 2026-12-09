@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070910">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="ONE PLAYER: reparación de celulares Android y accesorios en Rivadavia, Mendoza. Consultá por diagnóstico, reparaciones y accesorios por WhatsApp.">
@@ -3646,7 +3646,7 @@ body{
               src="Modulo.jpg"
               alt="Cambio de módulo y pantalla de celular"
               loading="lazy"
-            >
+             decoding="async">
             <div class="service-icon">
               <i class="fa-solid fa-mobile-screen-button"></i>
             </div>
@@ -3666,7 +3666,7 @@ body{
               src="Baterias.jpg"
               alt="Cambio de batería de celular"
               loading="lazy"
-            >
+             decoding="async">
             <div class="service-icon">
               <i class="fa-solid fa-battery-half"></i>
             </div>
@@ -3686,7 +3686,7 @@ body{
               src="Placa de carga.jpg"
               alt="Reparación de pin o placa de carga"
               loading="lazy"
-            >
+             decoding="async">
             <div class="service-icon">
               <i class="fa-solid fa-plug-circle-bolt"></i>
             </div>
@@ -3821,7 +3821,7 @@ body{
               src="Auriculares.jpg"
               alt="Categoría de auriculares y audio de ONE PLAYER"
               loading="lazy"
-            >
+             decoding="async">
           </div>
 
           <div class="store-content">
@@ -3850,7 +3850,7 @@ body{
               src="Cargadores.png"
               alt="Categoría de cargadores de ONE PLAYER"
               loading="lazy"
-            >
+             decoding="async">
           </div>
 
           <div class="store-content">
@@ -3879,7 +3879,7 @@ body{
               src="USB.jpg"
               alt="Categoría de cables USB de ONE PLAYER"
               loading="lazy"
-            >
+             decoding="async">
           </div>
 
           <div class="store-content">
@@ -5851,6 +5851,65 @@ footer .footer-col a{justify-content:center}
 
 <style id="one-player-v51-usability-polish">
 /* V51: accesibilidad, navegación y uso táctil. No modifica tipografías ni scripts. */
+</style>
+
+
+<!-- ONE PLAYER · mejora conservadora de rendimiento, accesibilidad y experiencia móvil -->
+<style id="one-player-mobile-performance-v1">
+  :root { color-scheme: dark; }
+  *, *::before, *::after { -webkit-tap-highlight-color: transparent; }
+  html { max-width: 100%; overflow-x: clip; text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+  body { max-width: 100%; overflow-x: clip; }
+  img, video, iframe, svg, canvas { max-width: 100%; }
+  img { height: auto; }
+  a, button, input, select, textarea { touch-action: manipulation; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--cyan, #42e8ff); outline-offset: 3px;
+  }
+  @media (max-width: 680px) {
+    html { scroll-padding-top: 78px; }
+    body { min-width: 0 !important; }
+    main, section, .wrap, .container, .section-inner, .card, article { min-width: 0; }
+    p, h1, h2, h3, a, button, label { overflow-wrap: anywhere; }
+    input, select, textarea { max-width: 100%; font-size: 16px !important; }
+    button, .button, .filter, .category-ask, .all-ask { min-height: 44px; }
+    .wa-float { right: max(14px, env(safe-area-inset-right, 0px)) !important; bottom: max(14px, env(safe-area-inset-bottom, 0px)) !important; }
+  }
+  @media (max-width: 360px) {
+    .wrap { width: calc(100% - 24px) !important; }
+  }
+  @media (hover: none) and (pointer: coarse) {
+    a:hover, button:hover, .card:hover, .work-card:hover { transform: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  }
+</style>
+
+<style id="one-player-index-mobile-v1">
+@media (max-width: 680px) {
+  .site-header { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+  .section { padding-block: clamp(42px, 9vw, 64px) !important; }
+  .section-header { margin-bottom: 22px !important; }
+  .section-title { font-size: clamp(1.65rem, 7vw, 2.35rem) !important; line-height: 1.12 !important; text-wrap: balance; }
+  .section-description { max-width: 42ch; margin-inline: auto; }
+  .service-grid, .store-grid, .payment-grid, .process-grid, .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; align-items: stretch;
+  }
+  .service-card, .store-card, .payment-card, .process-step, .why-card { min-width: 0; height: 100%; }
+  .service-card, .store-card { padding: 12px !important; }
+  .service-image, .store-image { max-width: 100%; }
+  .quote-layout { grid-template-columns: minmax(0, 1fr) !important; gap: 18px !important; }
+  .form-box, .quote-info { min-width: 0; }
+  .form-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .form-control { min-height: 48px; }
+  .mobile-nav { padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); }
+  .why-grid:empty { display: none !important; }
+}
+@media (max-width: 389px) {
+  .service-grid, .store-grid, .payment-grid, .process-grid, .why-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
 </style>
 
 </body>
