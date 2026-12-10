@@ -14,32 +14,17 @@
 @media(max-width:600px){.brand-emblem{width:48px;height:48px;flex-basis:48px}.navlinks{margin:0}.nav.open .navlinks{justify-content:center}.nav.open .navlinks a{flex:1 1 42%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-card .card-visual{height:165px;padding:8px}.product-card .card-content{padding:12px}#store .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#store .card-visual{height:145px}.footer-contact{flex-direction:column;gap:10px}.footer-links{gap:12px}.wa-float{right:15px;bottom:15px;width:56px;height:56px}}
 @media(max-width:360px){.product-grid{grid-template-columns:1fr}.product-card .card-visual{height:210px}}
 
-/* ONE PLAYER — adaptación móvil de Trabajos */
-@media (max-width: 600px) {
-  .wrap {
-    width: calc(100% - 28px);
+/* ONE PLAYER — menú móvil reducido a Catálogo y Trabajos */
+@media (max-width: 900px) {
+  #primaryNav a:not([href^="catalogo.html"]):not([href^="trabajos.html"]) {
+    display: none !important;
   }
-  .section {
-    padding: 48px 0;
-  }
-  .section-head {
-    margin-bottom: 24px;
-  }
-  .cta-panel {
-    padding: 24px 16px;
-  }
-  .cta-panel h2 {
-    font-size: clamp(1.55rem, 7vw, 2rem);
-    line-height: 1.12;
-  }
-  .cta-panel p {
-    font-size: .9rem;
-  }
-}
-@media (max-width: 360px) {
-  .backlink {
-    width: 100%;
-    font-size: .78rem;
+  #primaryNav a[href^="catalogo.html"],
+  #primaryNav a[href^="trabajos.html"] {
+    display: flex !important;
+    flex: 1 1 45% !important;
+    justify-content: center;
+    text-align: center;
   }
 }
 
