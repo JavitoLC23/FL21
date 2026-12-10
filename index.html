@@ -84,6 +84,8 @@
 
 
 
+/* Fila del encabezado: marca a la izquierda y menú móvil a la derecha */
+.nav { display:flex; align-items:center; gap:12px; width:100%; }
 /* Navegación de escritorio: links normales en el header */
 .navlinks {
   display:flex; align-items:center; justify-content:flex-end;
@@ -102,10 +104,10 @@
 @media (max-width:900px) {
   .navlinks { display:none !important; }
   .op-floating-menu {
-    display:block; position:fixed;
-    top:calc(env(safe-area-inset-top, 0px) + 12px);
-    right:14px; z-index:10050;
-    width:48px; height:48px;
+    display:block; position:relative;
+    top:auto; right:auto; z-index:10050;
+    width:48px; height:48px; flex:0 0 48px;
+    margin-left:auto;
     font-family:inherit;
   }
   .op-menu-trigger {
@@ -193,9 +195,7 @@
 <path d="M61 54v10m-9-5a10 10 0 1 0 18 0" fill="none" stroke="#00eaff" stroke-width="3.4" stroke-linecap="round" filter="url(#op-glow)"/>
 <!-- Diagonal precision screwdriver -->
 <g transform="rotate(38 77 51)" filter="url(#op-glow)"><rect x="73" y="14" width="8" height="63" rx="4" fill="#050b15" stroke="url(#op-blue)" stroke-width="1.8"/><rect x="71.5" y="13" width="11" height="14" rx="4" fill="url(#op-metal)" stroke="#fff" stroke-width=".6"/><path d="M73 77h8l-4 13z" fill="url(#op-metal)" stroke="#00dfff" stroke-width=".8"/><path d="M74 34h6m-6 4h6m-6 4h6" stroke="#bdeeff" stroke-width=".8"/></g>
-</svg><span class="brand-word">ONE PLAYER<small>TECH SERVICE · MENDOZA</small></span></a><nav class="navlinks" id="primaryNav" aria-label="Navegación principal"><a href="index.html" aria-current="page">Inicio</a><a href="index.html#servicios">Laboratorio</a><a href="index.html#store">Accesorios</a><a href="catalogo.html" >Catálogo</a><a href="trabajos.html" >Trabajos</a><a class="mobile-contact" href="index.html#presupuesto">Contacto</a></nav></div></div></header>
-
-<!-- Menú móvil flotante, independiente del encabezado sticky -->
+</svg><span class="brand-word">ONE PLAYER<small>TECH SERVICE · MENDOZA</small></span></a><nav class="navlinks" id="primaryNav" aria-label="Navegación principal"><a href="index.html" aria-current="page">Inicio</a><a href="index.html#servicios">Laboratorio</a><a href="index.html#store">Accesorios</a><a href="catalogo.html" >Catálogo</a><a href="trabajos.html" >Trabajos</a><a class="mobile-contact" href="index.html#presupuesto">Contacto</a></nav><!-- Menú móvil flotante, independiente del encabezado sticky -->
 <div class="op-floating-menu" id="opFloatingMenu">
   <button class="op-menu-trigger" id="opMenuTrigger" type="button"
           aria-label="Abrir menú" aria-expanded="false" aria-controls="opMenuOptions">
@@ -205,7 +205,9 @@
     <a class="op-menu-option" href="catalogo.html"><span class="op-option-icon">▦</span><span>Catálogo</span><span class="op-option-arrow">↗</span></a>
     <a class="op-menu-option" href="trabajos.html"><span class="op-option-icon">✧</span><span>Trabajos</span><span class="op-option-arrow">↗</span></a>
   </div>
-</div>
+</div></div></div></header>
+
+
 <main><section class="hero"><div class="wrap"><span class="eyebrow">Servicio técnico · Rivadavia · Mendoza</span><h1>Tu tecnología.<br><em>En buenas manos.</em></h1><p class="lead">Reparación de celulares Android, accesorios y atención directa. Una experiencia clara, desde la consulta hasta la solución.</p><div class="hero-actions"><a class="btn" href="#presupuesto">Solicitar presupuesto ↗</a><a class="btn secondary" href="catalogo.html">Explorar catálogo</a></div><div class="hero-meta"><span class="chip"><b>✦</b> Diagnóstico claro</span><span class="chip"><b>✦</b> Atención directa</span><span class="chip"><b>✦</b> Prueba del equipo</span></div><div class="hero-art" aria-label="Emblema original circular de ONE PLAYER">
   <img src="one-player-emblema.png" alt="Emblema circular original de ONE PLAYER" loading="eager" decoding="async">
 </div></div></section>
