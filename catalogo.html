@@ -65,6 +65,98 @@
 }
 #catalogGrid .product-card .glyph { display: none !important; }
 
+
+/* Corrección móvil: no recortar las fotos del catálogo */
+@media (max-width: 600px) {
+  #catalogGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    align-items: stretch;
+  }
+  #catalogGrid .product-card .card-visual {
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 1 / 1 !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+  }
+  #catalogGrid .product-card .card-visual > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+  }
+  #catalogGrid .product-card .card-content {
+    min-width: 0;
+    padding: 9px 6px 10px !important;
+  }
+  #catalogGrid .product-card h2 {
+    font-size: clamp(.66rem, 2.8vw, .82rem) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+  }
+  #catalogGrid .product-card .ask {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(.57rem, 2.4vw, .7rem) !important;
+  }
+}
+@media (max-width: 360px) {
+  #catalogGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #catalogGrid .product-card .card-visual {
+    aspect-ratio: 1 / 1 !important;
+    padding: 4px !important;
+  }
+  #catalogGrid .product-card .card-content {
+    padding: 8px 4px !important;
+  }
+  #catalogGrid .product-card .ask {
+    font-size: .56rem !important;
+  }
+}
+
+
+/* Menú hamburguesa móvil: opciones apiladas verticalmente */
+@media (max-width: 900px) {
+  #primaryNav a:not([href^="catalogo.html"]):not([href^="trabajos.html"]) {
+    display: none !important;
+  }
+  #primaryNav a[href^="catalogo.html"],
+  #primaryNav a[href^="trabajos.html"] {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 48px;
+    align-items: center;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    box-sizing: border-box;
+    padding: 13px 16px !important;
+  }
+  .nav.open #primaryNav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+}
+
 </style></head><body><header class="site-header"><div class="wrap"><div class="nav" id="nav"><a class="brand" href="index.html"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="op-metal" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8797aa"/><stop offset=".48" stop-color="#f5fbff"/><stop offset=".72" stop-color="#75869b"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
