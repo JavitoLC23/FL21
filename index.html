@@ -104,6 +104,124 @@
   }
 }
 
+
+/* ONE PLAYER — estabilidad y optimización móvil (Android/iOS) */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: none;
+}
+body {
+  min-width: 0;
+  width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap, .nav, .card, .panel, .card-content, .section, .section-head {
+  min-width: 0;
+}
+img, video, svg {
+  height: auto;
+}
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+button, .btn, .ask, .filter, .menu {
+  -webkit-appearance: none;
+  appearance: none;
+}
+.site-header {
+  background: rgba(7,10,17,.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (hover: none) and (pointer: coarse) {
+  .panel:hover, .card:hover, .btn:hover, .nav-cta:hover, .wa-float:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+@media (max-width: 900px) {
+  .wrap { width: calc(100% - 28px); }
+  .site-header { padding-top: env(safe-area-inset-top, 0px); }
+  .nav { gap: 10px; min-height: 66px; }
+  .brand { min-width: 0; }
+  .brand-word { overflow-wrap: anywhere; }
+  .navlinks a, .menu { min-height: 44px; }
+  .section, .hero { scroll-margin-top: 76px; }
+  .grid, .work-grid, .product-grid, .feature-grid {
+    min-width: 0;
+  }
+  .card, .panel { transform: none; }
+  .wa-float {
+    right: max(14px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 600px) {
+  .wrap { width: calc(100% - 24px); }
+  .hero, .catalog-hero { padding-top: 42px; }
+  .section { padding-top: 44px; padding-bottom: 44px; }
+  .card, .panel { border-radius: 17px; }
+  .card-content { overflow-wrap: anywhere; }
+  .hero-actions .btn, .hero-meta .chip { max-width: 100%; }
+  .footer { padding-bottom: max(24px, env(safe-area-inset-bottom, 0px)); }
+  input, select, textarea { font-size: 16px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Menú móvil del INDEX: botón a la derecha y opciones en columna alineadas a la derecha */
+@media (max-width: 900px) {
+  #nav { position: relative; }
+  #nav > .menu {
+    display: flex !important;
+    order: 2;
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    flex: 0 0 46px;
+    align-items: center;
+    justify-content: center;
+  }
+  #nav.open {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  #nav.open #primaryNav {
+    order: 3;
+    display: flex !important;
+    flex: 0 0 100%;
+    width: 100%;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    padding: 8px 0 14px !important;
+  }
+  #nav.open #primaryNav a[href^="catalogo.html"],
+  #nav.open #primaryNav a[href^="trabajos.html"] {
+    display: flex !important;
+    width: auto !important;
+    min-width: 145px;
+    min-height: 46px;
+    flex: 0 0 auto !important;
+    justify-content: flex-end !important;
+    text-align: right !important;
+    padding: 10px 18px 10px 12px !important;
+  }
+  #nav.open #primaryNav a:not([href^="catalogo.html"]):not([href^="trabajos.html"]) {
+    display: none !important;
+  }
+}
+
 </style></head><body><header class="site-header"><div class="wrap"><div class="nav" id="nav"><a class="brand" href="index.html"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="op-metal" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8797aa"/><stop offset=".48" stop-color="#f5fbff"/><stop offset=".72" stop-color="#75869b"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
