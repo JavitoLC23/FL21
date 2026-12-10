@@ -227,6 +227,14 @@ button, .btn, .ask, .filter, .menu {
   .site-header, .site-header > .wrap, #nav { overflow: visible !important; }
   #nav { z-index: 1000 !important; }
 }
+
+@media (min-width: 901px) {
+  #nav #primaryNav { display: flex !important; position: static !important; visibility: visible !important; opacity: 1 !important; }
+  #nav > button.menu { display: none !important; }
+}
+@media (max-width: 900px) {
+  #nav > button.menu { display: flex !important; }
+}
 </style></head><body><header class="site-header"><div class="wrap"><div class="nav" id="nav"><a class="brand" href="index.html"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="op-metal" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8797aa"/><stop offset=".48" stop-color="#f5fbff"/><stop offset=".72" stop-color="#75869b"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
@@ -274,51 +282,64 @@ button, .btn, .ask, .filter, .menu {
   var panel = document.getElementById('primaryNav');
   if (!nav || !button || !panel) return;
 
-  // El panel se posiciona independientemente de las reglas CSS antiguas.
-  panel.style.boxSizing = 'border-box';
-  panel.style.position = 'absolute';
-  panel.style.top = 'calc(100% + 8px)';
-  panel.style.right = '0';
-  panel.style.width = 'min(280px, calc(100vw - 24px))';
-  panel.style.zIndex = '99999';
-  panel.style.padding = '10px';
-  panel.style.flexDirection = 'column';
-  panel.style.alignItems = 'stretch';
-  panel.style.gap = '8px';
-  panel.style.background = 'rgba(5, 11, 21, 0.98)';
-  panel.style.border = '1px solid rgba(33, 223, 255, 0.4)';
-  panel.style.borderRadius = '14px';
-  panel.style.boxShadow = '0 12px 30px rgba(0,0,0,.55)';
-  nav.style.position = 'relative';
-  nav.style.overflow = 'visible';
-  nav.parentElement.style.overflow = 'visible';
-  nav.parentElement.parentElement.style.overflow = 'visible';
+  var mobile = window.matchMedia('(max-width: 900px)');
+  var links = Array.prototype.slice.call(panel.querySelectorAll('a'));
 
-  Array.prototype.forEach.call(panel.querySelectorAll('a'), function (link) {
-    var isNeeded = link.getAttribute('href') === 'catalogo.html' ||
-                   link.getAttribute('href') === 'trabajos.html';
-    link.style.display = isNeeded ? 'flex' : 'none';
-    if (isNeeded) {
-      link.style.minHeight = '48px';
-      link.style.width = '100%';
-      link.style.boxSizing = 'border-box';
-      link.style.alignItems = 'center';
-      link.style.justifyContent = 'center';
-      link.style.color = '#eaf7ff';
-      link.style.background = 'rgba(20, 38, 58, .98)';
-      link.style.border = '1px solid rgba(33, 223, 255, .35)';
-      link.style.borderRadius = '10px';
-      link.style.textAlign = 'center';
-    }
-  });
+  function resetPanelForDesktop() {
+    nav.classList.remove('open');
+    panel.removeAttribute('style');
+    links.forEach(function (link) {
+      link.removeAttribute('style');
+    });
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Abrir menú');
+  }
 
-  function closeMenu() {
+  function setupMobile() {
+    nav.style.position = 'relative';
+    nav.style.overflow = 'visible';
+    panel.style.position = 'absolute';
+    panel.style.top = 'calc(100% + 8px)';
+    panel.style.right = '0';
+    panel.style.width = 'min(280px, calc(100vw - 24px))';
+    panel.style.boxSizing = 'border-box';
+    panel.style.zIndex = '99999';
+    panel.style.padding = '10px';
+    panel.style.flexDirection = 'column';
+    panel.style.alignItems = 'stretch';
+    panel.style.gap = '8px';
+    panel.style.background = 'rgba(5, 11, 21, 0.98)';
+    panel.style.border = '1px solid rgba(33, 223, 255, 0.4)';
+    panel.style.borderRadius = '14px';
+    panel.style.boxShadow = '0 12px 30px rgba(0,0,0,.55)';
+    links.forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      var wanted = href === 'catalogo.html' || href === 'trabajos.html';
+      link.style.display = wanted ? 'flex' : 'none';
+      if (wanted) {
+        link.style.minHeight = '48px';
+        link.style.width = '100%';
+        link.style.boxSizing = 'border-box';
+        link.style.alignItems = 'center';
+        link.style.justifyContent = 'center';
+        link.style.color = '#eaf7ff';
+        link.style.background = 'rgba(20, 38, 58, .98)';
+        link.style.border = '1px solid rgba(33, 223, 255, .35)';
+        link.style.borderRadius = '10px';
+        link.style.textAlign = 'center';
+      }
+    });
+    closeMobile();
+  }
+
+  function closeMobile() {
     nav.classList.remove('open');
     panel.style.setProperty('display', 'none', 'important');
     button.setAttribute('aria-expanded', 'false');
     button.setAttribute('aria-label', 'Abrir menú');
   }
-  function openMenu() {
+
+  function openMobile() {
     nav.classList.add('open');
     panel.style.setProperty('display', 'flex', 'important');
     button.setAttribute('aria-expanded', 'true');
@@ -326,19 +347,26 @@ button, .btn, .ask, .filter, .menu {
   }
 
   button.addEventListener('click', function (event) {
+    if (!mobile.matches) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    if (button.getAttribute('aria-expanded') === 'true') closeMenu();
-    else openMenu();
+    if (button.getAttribute('aria-expanded') === 'true') closeMobile();
+    else openMobile();
   }, true);
 
   panel.addEventListener('click', function (event) {
-    var link = event.target.closest('a');
-    if (link) closeMenu();
+    if (mobile.matches && event.target.closest('a')) closeMobile();
   });
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeMenu();
+    if (event.key === 'Escape' && mobile.matches) closeMobile();
   });
-  closeMenu();
+
+  function applyMode() {
+    if (mobile.matches) setupMobile();
+    else resetPanelForDesktop();
+  }
+  applyMode();
+  if (mobile.addEventListener) mobile.addEventListener('change', applyMode);
+  else if (mobile.addListener) mobile.addListener(applyMode);
 })();
 </script><script>document.querySelectorAll(".year").forEach(e=>e.textContent=new Date().getFullYear());const oldYear=document.getElementById("year");if(oldYear)oldYear.textContent=new Date().getFullYear();</script></body></html>
