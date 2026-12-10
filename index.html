@@ -18,6 +18,87 @@
 .hero-art{width:min(78vw,390px);aspect-ratio:1/1;min-height:0;margin:40px auto 0;padding:0;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:1px solid rgba(92,236,255,.28);background:radial-gradient(circle at 50% 48%,rgba(0,177,255,.18),rgba(6,12,23,.96) 72%);box-shadow:0 0 36px rgba(0,160,255,.16),inset 0 0 28px rgba(92,236,255,.08)}
 .hero-art img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 17px rgba(0,174,255,.22))}
 @media(max-width:600px){.hero-art{width:min(76vw,320px);margin-top:28px}}
+
+/* ONE PLAYER — ajuste responsive final */
+#servicios .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+#store .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+#store .card-visual {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 10px;
+}
+#store .card-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 900px) {
+  #servicios .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #store .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  #servicios .grid,
+  #store .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  #servicios .card-visual {
+    height: 150px;
+  }
+  #store .card-visual {
+    height: 135px;
+    padding: 8px;
+  }
+  #servicios .card-content,
+  #store .card-content {
+    padding: 13px 10px;
+  }
+  #servicios .card h3,
+  #store .card h3 {
+    font-size: .94rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  #servicios .card p,
+  #store .card p {
+    font-size: .8rem;
+    line-height: 1.45;
+  }
+}
+@media (max-width: 360px) {
+  #servicios .grid,
+  #store .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  #servicios .card-visual {
+    height: 125px;
+  }
+  #store .card-visual {
+    height: 115px;
+  }
+}
+/* Menos trabajo de renderizado en secciones que están fuera de pantalla */
+@media (max-width: 600px) {
+  .section:not(.hero) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 620px;
+  }
+}
+
 </style></head><body><header class="site-header"><div class="wrap"><div class="nav" id="nav"><a class="brand" href="index.html"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="op-metal" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8797aa"/><stop offset=".48" stop-color="#f5fbff"/><stop offset=".72" stop-color="#75869b"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
@@ -38,8 +119,8 @@
   <img src="one-player-emblema.png" alt="Emblema circular original de ONE PLAYER" loading="eager" decoding="async">
 </div></div></section>
 <section class="section" id="nosotros"><div class="wrap"><div class="section-head"><span class="eyebrow">Quiénes somos</span><h2>Tecnología con <span class="gradient">criterio técnico</span></h2><p>Nos enfocamos en entender la necesidad de cada cliente, explicar las opciones con claridad y tratar cada dispositivo con responsabilidad.</p></div><div class="feature-grid"><article class="panel feature"><span class="num">01 / CLARIDAD</span><h3>Diagnóstico transparente</h3><p>Evaluamos el equipo y explicamos la situación.</p></article><article class="panel feature"><span class="num">02 / CUIDADO</span><h3>Trabajo responsable</h3><p>Priorizamos el cuidado del dispositivo.</p></article><article class="panel feature"><span class="num">03 / CONTROL</span><h3>Prueba del equipo</h3><p>Comprobamos el funcionamiento antes de la entrega.</p></article><article class="panel feature"><span class="num">04 / CONTACTO</span><h3>Atención directa</h3><p>Comunicación personalizada para resolver tus dudas.</p></article></div></div></section>
-<section class="section band" id="servicios"><div class="wrap"><div class="section-head"><span class="eyebrow">Laboratorio técnico</span><h2>Reparaciones <span class="gradient">especializadas</span></h2><p>Soluciones enfocadas en problemas frecuentes de dispositivos Android. Consultanos por tu modelo y la falla que presenta.</p></div><div class="grid"><article class="card"><div class="card-visual"><img src="Modulo.jpg" alt="Cambio de módulo y pantalla de celular" loading="lazy" onerror="this.style.display='none'"></div><div class="card-content"><span class="tag">DISPLAY / TOUCH</span><h3>Cambio de módulo</h3><p>Cambio de pantallas y módulos táctiles para Android.</p></div></article><article class="card"><div class="card-visual"><img src="Baterias.jpg" alt="Cambio de batería de celular" loading="lazy" onerror="this.style.display='none'"></div><div class="card-content"><span class="tag">ENERGÍA</span><h3>Cambio de batería</h3><p>Reemplazo de baterías agotadas para recuperar autonomía.</p></div></article><article class="card"><div class="card-visual"><img src="Placa de carga.jpg" alt="Reparación de pin o placa de carga" loading="lazy" onerror="this.style.display='none'"></div><div class="card-content"><span class="tag">CARGA</span><h3>Pin / placa de carga</h3><p>Reparación de pines dañados y fallas de carga.</p></div></article></div></div></section>
-<section class="section" id="store"><div class="wrap"><div class="section-head"><span class="eyebrow">Store & gear</span><h2>Accesorios para <span class="gradient">tu día a día</span></h2><p>Encontrá complementos para tu equipo y consultá disponibilidad.</p></div><div class="grid"><article class="card"><div class="card-visual"><img src="Auriculares.jpg" alt="Auriculares" loading="lazy"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Auriculares</h3><p>Opciones de audio para distintos usos. Consultá modelos y disponibilidad.</p></div></article><article class="card"><div class="card-visual"><img src="Cargadores.png" alt="Cargadores" loading="lazy"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Cargadores</h3><p>Categoría de carga para distintos dispositivos. Consultá compatibilidad y disponibilidad.</p></div></article><article class="card"><div class="card-visual"><img src="USB.jpg" alt="Cables USB" loading="lazy"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Cables USB</h3><p>Cables y conexiones para diferentes equipos. Consultá cuál corresponde a tu modelo.</p></div></article><article class="card"><div class="card-visual"><img src="fundas-vidrios-accesorios.png" alt="Fundas, vidrios templados y protectores para celulares" loading="lazy"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Fundas, vidrios templados y accesorios</h3><p>Consultá por fundas, vidrios templados y otros accesorios para tu celular.</p></div></article></div><div style="margin-top:28px"><a class="btn" href="catalogo.html">Ver los 20 productos del catálogo ↗</a></div></div></section>
+<section class="section band" id="servicios"><div class="wrap"><div class="section-head"><span class="eyebrow">Laboratorio técnico</span><h2>Reparaciones <span class="gradient">especializadas</span></h2><p>Soluciones enfocadas en problemas frecuentes de dispositivos Android. Consultanos por tu modelo y la falla que presenta.</p></div><div class="grid"><article class="card"><div class="card-visual"><img src="Modulo.jpg" alt="Cambio de módulo y pantalla de celular" loading="lazy" onerror="this.style.display='none'" decoding="async"></div><div class="card-content"><span class="tag">DISPLAY / TOUCH</span><h3>Cambio de módulo</h3><p>Cambio de pantallas y módulos táctiles para Android.</p></div></article><article class="card"><div class="card-visual"><img src="Baterias.jpg" alt="Cambio de batería de celular" loading="lazy" onerror="this.style.display='none'" decoding="async"></div><div class="card-content"><span class="tag">ENERGÍA</span><h3>Cambio de batería</h3><p>Reemplazo de baterías agotadas para recuperar autonomía.</p></div></article><article class="card"><div class="card-visual"><img src="Placa de carga.jpg" alt="Reparación de pin o placa de carga" loading="lazy" onerror="this.style.display='none'" decoding="async"></div><div class="card-content"><span class="tag">CARGA</span><h3>Pin / placa de carga</h3><p>Reparación de pines dañados y fallas de carga.</p></div></article></div></div></section>
+<section class="section" id="store"><div class="wrap"><div class="section-head"><span class="eyebrow">Store & gear</span><h2>Accesorios para <span class="gradient">tu día a día</span></h2><p>Encontrá complementos para tu equipo y consultá disponibilidad.</p></div><div class="grid"><article class="card"><div class="card-visual"><img src="Auriculares.jpg" alt="Auriculares" loading="lazy" decoding="async"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Auriculares</h3><p>Opciones de audio para distintos usos. Consultá modelos y disponibilidad.</p></div></article><article class="card"><div class="card-visual"><img src="Cargadores.png" alt="Cargadores" loading="lazy" decoding="async"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Cargadores</h3><p>Categoría de carga para distintos dispositivos. Consultá compatibilidad y disponibilidad.</p></div></article><article class="card"><div class="card-visual"><img src="USB.jpg" alt="Cables USB" loading="lazy" decoding="async"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Cables USB</h3><p>Cables y conexiones para diferentes equipos. Consultá cuál corresponde a tu modelo.</p></div></article><article class="card"><div class="card-visual"><img src="fundas-vidrios-accesorios.png" alt="Fundas, vidrios templados y protectores para celulares" loading="lazy" decoding="async"></div><div class="card-content"><span class="tag">STORE & GEAR</span><h3>Fundas, vidrios templados y accesorios</h3><p>Consultá por fundas, vidrios templados y otros accesorios para tu celular.</p></div></article></div><div style="margin-top:28px"><a class="btn" href="catalogo.html">Ver los 20 productos del catálogo ↗</a></div></div></section>
 <section class="section" id="trabajos"><div class="wrap"><div class="section-head"><span class="eyebrow">Portfolio técnico</span><h2>Trabajos <span class="gradient">realizados</span></h2><p>Un espacio preparado para mostrar reparaciones y registros fotográficos reales.</p></div><div class="cta-panel"><h2>Del problema a la solución</h2><p>La galería se actualizará con registros reales. No mostramos trabajos ficticios.</p><a class="btn secondary" href="trabajos.html">Ver sección de trabajos ↗</a></div></div></section>
 <section class="section band" id="presupuesto"><div class="wrap"><div class="section-head"><span class="eyebrow">Contacto técnico</span><h2>Solicitá tu <span class="gradient">presupuesto</span></h2><p>Completá los datos y se abrirá WhatsApp con tu consulta preparada. El presupuesto depende de la revisión de cada equipo.</p></div><form class="form-grid" id="quoteForm"><div class="field"><label for="model">Marca y modelo</label><input id="model" name="model" placeholder="Ej. Samsung A14" required></div><div class="field"><label for="issue">Tipo de consulta</label><select id="issue" name="issue"><option>Reparación</option><option>Cambio de módulo</option><option>Batería</option><option>Pin de carga</option><option>Accesorios</option><option>Otra consulta</option></select></div><div class="field full"><label for="detail">¿Qué sucede con tu equipo?</label><textarea id="detail" name="detail" placeholder="Contanos brevemente qué falla presenta..."></textarea></div><div class="field full"><button class="btn" type="submit">Preparar consulta por WhatsApp ↗</button></div></form></div></section>
 <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Preguntas frecuentes</span><h2>Antes de <span class="gradient">escribirnos</span></h2></div><div class="faq"><details><summary>¿Cómo consulto por una reparación?</summary><p>Indicá la marca, el modelo y qué falla presenta el equipo. Te orientaremos sobre cómo continuar.</p></details><details><summary>¿Me pueden decir el precio por mensaje?</summary><p>El presupuesto depende de la falla y de la revisión necesaria; no se confirma un importe sin información suficiente.</p></details><details><summary>¿Tengo que llevar el celular para saber qué tiene?</summary><p>Algunas fallas requieren revisar el equipo para identificar la causa. Te indicaremos cómo continuar según los datos que compartas.</p></details><details><summary>¿Y si no encuentro el accesorio que busco?</summary><p>Mandanos el modelo del celular y el accesorio que necesitás. Consultaremos las opciones y te confirmaremos cuando tengamos información.</p></details></div></div></section></main><script>document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();const d=new FormData(e.currentTarget);const msg="Hola ONE PLAYER. Quisiera consultar por: "+d.get("issue")+". Equipo: "+d.get("model")+". Detalle: "+(d.get("detail")||"Sin detalle adicional");window.open("https://wa.me/5492634722710?text="+encodeURIComponent(msg),"_blank","noopener");});</script><footer class="footer"><div class="wrap footer-wrap"><div class="footer-brand"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
