@@ -28,6 +28,34 @@
   }
 }
 
+
+/* Menú hamburguesa móvil: opciones apiladas verticalmente */
+@media (max-width: 900px) {
+  #primaryNav a:not([href^="catalogo.html"]):not([href^="trabajos.html"]) {
+    display: none !important;
+  }
+  #primaryNav a[href^="catalogo.html"],
+  #primaryNav a[href^="trabajos.html"] {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 48px;
+    align-items: center;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    box-sizing: border-box;
+    padding: 13px 16px !important;
+  }
+  .nav.open #primaryNav {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 6px !important;
+    width: 100% !important;
+  }
+}
+
 </style></head><body><header class="site-header"><div class="wrap"><div class="nav" id="nav"><a class="brand" href="index.html"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="op-metal" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8797aa"/><stop offset=".48" stop-color="#f5fbff"/><stop offset=".72" stop-color="#75869b"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
@@ -44,7 +72,51 @@
 <path d="M61 54v10m-9-5a10 10 0 1 0 18 0" fill="none" stroke="#00eaff" stroke-width="3.4" stroke-linecap="round" filter="url(#op-glow)"/>
 <!-- Diagonal precision screwdriver -->
 <g transform="rotate(38 77 51)" filter="url(#op-glow)"><rect x="73" y="14" width="8" height="63" rx="4" fill="#050b15" stroke="url(#op-blue)" stroke-width="1.8"/><rect x="71.5" y="13" width="11" height="14" rx="4" fill="url(#op-metal)" stroke="#fff" stroke-width=".6"/><path d="M73 77h8l-4 13z" fill="url(#op-metal)" stroke="#00dfff" stroke-width=".8"/><path d="M74 34h6m-6 4h6m-6 4h6" stroke="#bdeeff" stroke-width=".8"/></g>
-</svg><span class="brand-word">ONE PLAYER<small>TECH SERVICE · MENDOZA</small></span></a><nav class="navlinks" id="primaryNav" aria-label="Navegación principal"><a href="index.html" >Inicio</a><a href="index.html#servicios">Laboratorio</a><a href="index.html#store">Accesorios</a><a href="catalogo.html" >Catálogo</a><a href="trabajos.html" aria-current="page">Trabajos</a><a class="mobile-contact" href="index.html#presupuesto">Contacto</a></nav><button class="menu" type="button" aria-label="Abrir menú" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><main><section class="catalog-hero"><div class="wrap"><a class="backlink" href="index.html">← Volver al inicio</a><span class="eyebrow">ONE PLAYER</span><h1>El trabajo detrás de <em>cada solución.</em></h1><p class="lead">Este espacio está preparado para mostrar reparaciones reales, con imágenes y detalles de cada intervención.</p></div></section><section class="section" style="padding-top:20px"><div class="wrap"><div class="notice"><span class="eyebrow">Portfolio en preparación</span><h2 style="margin:12px 0">Próximamente, trabajos documentados.</h2><p>Estamos preparando la galería para incorporar registros reales. Por ahora no publicamos fotos ni casos de reparación que no hayan sido documentados.</p></div><div class="section-head" style="margin-top:55px"><span class="eyebrow">Categorías de trabajo</span><h2>Áreas de <span class="gradient">intervención</span></h2><p>Tipos de servicio para los que podés consultar. Las tarjetas no representan trabajos específicos realizados.</p></div><div class="work-grid"><article class="card"><div class="work-placeholder"><svg viewBox="0 0 100 100" fill="none"><rect x="25" y="8" width="50" height="84" rx="9" stroke="currentColor" stroke-width="3"/><path d="M35 22h30M35 32h30" stroke="currentColor" stroke-width="3"/><path d="m43 61 7 7 13-16" stroke="#c4f36b" stroke-width="4"/></svg></div><div class="card-content"><span class="work-label">DISPLAY / TOUCH</span><h3>Cambio de módulo</h3><p>Consultas por pantallas y módulos táctiles para Android.</p></div></article><article class="card"><div class="work-placeholder"><svg viewBox="0 0 100 100" fill="none"><rect x="29" y="12" width="42" height="76" rx="7" stroke="currentColor" stroke-width="3"/><path d="M43 22h14M50 36v22m-10-11h20" stroke="currentColor" stroke-width="3"/><path d="M50 68v8" stroke="#c4f36b" stroke-width="4"/></svg></div><div class="card-content"><span class="work-label">ENERGÍA</span><h3>Cambio de batería</h3><p>Consultas por baterías agotadas y autonomía del equipo.</p></div></article><article class="card"><div class="work-placeholder"><svg viewBox="0 0 100 100" fill="none"><rect x="20" y="20" width="60" height="60" rx="12" stroke="currentColor" stroke-width="3"/><path d="M39 50h22m-11-11v22" stroke="#c4f36b" stroke-width="4"/><path d="M50 8v12m0 60v12M8 50h12m60 0h12" stroke="currentColor" stroke-width="3"/></svg></div><div class="card-content"><span class="work-label">CARGA</span><h3>Pin / placa de carga</h3><p>Consultas por problemas de conexión y carga del dispositivo.</p></div></article></div><div class="cta-panel" style="margin-top:36px"><h2>¿Tu celular necesita revisión?</h2><p>Contanos el modelo y qué problema presenta para orientarte sobre cómo continuar.</p><a class="btn" href="https://wa.me/5492634722710?text=Hola%20ONE%20PLAYER%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp ↗</a></div></div></section></main><footer class="footer"><div class="wrap footer-wrap"><div class="footer-brand"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
+</svg><span class="brand-word">ONE PLAYER<small>TECH SERVICE · MENDOZA</small></span></a><nav class="navlinks" id="primaryNav" aria-label="Navegación principal"><a href="index.html" >Inicio</a><a href="index.html#servicios">Laboratorio</a><a href="index.html#store">Accesorios</a><a href="catalogo.html" >Catálogo</a><a href="trabajos.html" aria-current="page">Trabajos</a><a class="mobile-contact" href="index.html#presupuesto">Contacto</a></nav><button class="menu" type="button" aria-label="Abrir menú" aria-controls="primaryNav" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header><main><section class="catalog-hero"><div class="wrap"><a class="backlink" href="index.html">← Volver al inicio</a><span class="eyebrow">ONE PLAYER</span><h1>El trabajo detrás de <em>cada solución.</em></h1><p class="lead">Este espacio está preparado para mostrar reparaciones reales, con imágenes y detalles de cada intervención.</p></div></section>
+<section class="section" id="cambio-modulo">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Trabajo destacado</span>
+      <h2>Cambio de <span class="gradient">módulo</span></h2>
+      <p>Registro en video de una reparación realizada por ONE PLAYER.</p>
+    </div>
+    <div class="portrait-video-card">
+      <video class="portrait-video" controls playsinline preload="metadata">
+        <source src="cambio-modulo.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+      <p class="portrait-video-caption">Video vertical · Cambio de módulo</p>
+    </div>
+  </div>
+</section>
+<style>
+.portrait-video-card {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid rgba(92,236,255,.22);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(16,23,37,.96), rgba(7,10,17,.98));
+  box-shadow: 0 18px 50px rgba(0,0,0,.24);
+}
+.portrait-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  background: #02050a;
+  border-radius: 15px;
+}
+.portrait-video-caption {
+  margin: 12px 4px 2px;
+  color: var(--muted);
+  text-align: center;
+  font-size: .82rem;
+}
+</style>
+<section class="section" style="padding-top:20px"><div class="wrap"><div class="notice"><span class="eyebrow">Portfolio en preparación</span><h2 style="margin:12px 0">Próximamente, trabajos documentados.</h2><p>Estamos preparando la galería para incorporar registros reales. Por ahora no publicamos fotos ni casos de reparación que no hayan sido documentados.</p></div><div class="section-head" style="margin-top:55px"><span class="eyebrow">Categorías de trabajo</span><h2>Áreas de <span class="gradient">intervención</span></h2><p>Tipos de servicio para los que podés consultar. Las tarjetas no representan trabajos específicos realizados.</p></div><div class="work-grid"><article class="card"><div class="work-placeholder"><svg viewBox="0 0 100 100" fill="none"><rect x="25" y="8" width="50" height="84" rx="9" stroke="currentColor" stroke-width="3"/><path d="M35 22h30M35 32h30" stroke="currentColor" stroke-width="3"/><path d="m43 61 7 7 13-16" stroke="#c4f36b" stroke-width="4"/></svg></div><div class="card-content"><span class="work-label">DISPLAY / TOUCH</span><h3>Cambio de módulo</h3><p>Consultas por pantallas y módulos táctiles para Android.</p></div></article><article class="card"><div class="work-placeholder"><svg viewBox="0 0 100 100" fill="none"><rect x="29" y="12" width="42" height="76" rx="7" stroke="currentColor" stroke-width="3"/><path d="M43 22h14M50 36v22m-10-11h20" stroke="currentColor" stroke-width="3"/><path d="M50 68v8" stroke="#c4f36b" stroke-width="4"/></svg></div><div class="card-content"><span class="work-label">ENERGÍA</span><h3>Cambio de batería</h3><p>Consultas por baterías agotadas y autonomía del equipo.</p></div></article><article class="card"><div class="work-placeholder"><svg viewBox="0 0 100 100" fill="none"><rect x="20" y="20" width="60" height="60" rx="12" stroke="currentColor" stroke-width="3"/><path d="M39 50h22m-11-11v22" stroke="#c4f36b" stroke-width="4"/><path d="M50 8v12m0 60v12M8 50h12m60 0h12" stroke="currentColor" stroke-width="3"/></svg></div><div class="card-content"><span class="work-label">CARGA</span><h3>Pin / placa de carga</h3><p>Consultas por problemas de conexión y carga del dispositivo.</p></div></article></div><div class="cta-panel" style="margin-top:36px"><h2>¿Tu celular necesita revisión?</h2><p>Contanos el modelo y qué problema presenta para orientarte sobre cómo continuar.</p><a class="btn" href="https://wa.me/5492634722710?text=Hola%20ONE%20PLAYER%2C%20quiero%20consultar%20por%20una%20reparaci%C3%B3n." target="_blank" rel="noopener">Consultar por WhatsApp ↗</a></div></div></section></main><footer class="footer"><div class="wrap footer-wrap"><div class="footer-brand"><svg class="brand-emblem" viewBox="0 0 120 120" role="img" aria-label="Emblema ONE PLAYER" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <linearGradient id="op-metal" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff"/><stop offset=".22" stop-color="#8797aa"/><stop offset=".48" stop-color="#f5fbff"/><stop offset=".72" stop-color="#75869b"/><stop offset="1" stop-color="#e7f5ff"/></linearGradient>
  <linearGradient id="op-blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8ffff"/><stop offset=".25" stop-color="#00dfff"/><stop offset=".62" stop-color="#087bff"/><stop offset="1" stop-color="#263dff"/></linearGradient>
